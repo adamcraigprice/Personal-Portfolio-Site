@@ -6,6 +6,7 @@ import { ChevronDown } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import type { Experience } from "@/lib/data";
+import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { LogoTile } from "@/components/logo-tile";
 
@@ -15,17 +16,29 @@ export function ExperienceCard({ item }: { item: Experience }) {
   const panelId = `${item.company.toLowerCase().replace(/\s+/g, "-")}-details`;
 
   const bullets = (
-    <ul className="space-y-2.5 border-t border-border/60 pt-4">
-      {item.bullets.map((bullet) => (
-        <li
-          key={bullet.slice(0, 40)}
-          className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
-        >
-          <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" aria-hidden="true" />
-          {bullet}
-        </li>
-      ))}
-    </ul>
+    <div className="space-y-4 border-t border-border/60 pt-4">
+      {item.bullets.length > 0 ? (
+        <ul className="space-y-2.5">
+          {item.bullets.map((bullet) => (
+            <li
+              key={bullet.slice(0, 40)}
+              className="flex gap-3 text-sm leading-relaxed text-muted-foreground"
+            >
+              <span
+                className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent"
+                aria-hidden="true"
+              />
+              {bullet}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {item.details ? (
+        <p className="text-sm leading-relaxed text-muted-foreground">
+          {item.details}
+        </p>
+      ) : null}
+    </div>
   );
 
   return (
@@ -35,8 +48,13 @@ export function ExperienceCard({ item }: { item: Experience }) {
 
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-            <h3 className="text-lg font-semibold tracking-tight">
+            <h3 className="flex items-center gap-2 text-lg font-semibold tracking-tight">
               {item.company}
+              {item.tag ? (
+                <Badge variant="accent" className="px-2 py-0.5 text-[10px] uppercase tracking-wider">
+                  {item.tag}
+                </Badge>
+              ) : null}
             </h3>
             <p className="font-mono text-xs text-muted-foreground">
               {item.dates}

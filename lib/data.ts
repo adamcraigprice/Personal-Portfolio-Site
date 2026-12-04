@@ -31,7 +31,7 @@ export const about = {
   paragraphs: [
     "I'm a Computer Science student at the University of Waterloo specializing in Artificial Intelligence, with a minor in Entrepreneurship. Most of my work sits where machine learning meets real production systems: pipelines that move millions of records, graphs that model messy real-world catalogs, and agents that do something useful on the other end.",
     "As a forward deployed/software engineer I love interacting with clients/stakeholders as well as implementing/shipping code. My specialty lies in understanding stakeholders, scoping delivery, and then building out the solution myself.",
-    "Currently, I am an intern at Conscia AI, a startup that provides a Product Data Layer and Experience Orchestration to big name retailers like Doc Martins, Love Sac, Landrover Jaguar, Holt Renfrew, etc. Spearheading client delivery I've loved workshopping with clients, to then translate their requierments into full scale production solutions for their product cataloges. Being exposed to product architecture, stakeholder management, AI solutioning and back-end implementation has been in invaluble experience these past months!",
+    "Next up, I'm thrilled to be joining BetterUp in January 2027 as an incoming AI Product Manager co-op, helping shape the AI coaching experience that supports people in the flow of their workday. I can't wait to bring my engineering and client-facing background to the product side!",
   ],
   education: {
     school: "University of Waterloo",
@@ -70,13 +70,30 @@ export type Experience = {
   logo: string;
   summary: string;
   bullets: string[];
+  /** Optional closing paragraph shown inside the dropdown, after the bullets. */
+  details?: string;
+  /** Optional pill shown next to the company name, e.g. "Incoming". */
+  tag?: string;
 };
 
 export const experience: Experience[] = [
   {
+    company: "BetterUp",
+    role: "AI Product Manager Co-op",
+    dates: "Jan 2027 – Apr 2027",
+    location: "Remote, Canada",
+    logo: "/logos/betterup.png",
+    tag: "Incoming",
+    summary:
+      "Incoming AI Product Manager co-op at BetterUp, the coaching platform that pairs professional coaches with an AI Coach for employees at partner companies. Joining the product team to help shape the AI coaching experience.",
+    bullets: [],
+    details:
+      "BetterUp works with companies to give their employees access to coaching, combining human coaches with AI. Its AI Coach supports people in the flow of their workday, from rehearsing a difficult conversation to staying on track with their goals, and hands off to a human coach when someone needs more. Joining in January 2027 as an AI Product Manager co-op, working on BetterUp's AI coaching products.",
+  },
+  {
     company: "Conscia AI",
     role: "Forward Deployed Solutions Engineer",
-    dates: "May 2026 – Present",
+    dates: "May 2026 – Dec 2026",
     location: "Toronto, ON",
     logo: "/logos/conscia.png",
     summary:
@@ -91,6 +108,8 @@ export const experience: Experience[] = [
       "Cut time-to-publish 90% by automating copywriting, imaging, and AWS Bedrock/SageMaker translation workflows.",
       "Secured a full platform corporate license by pitching the technical solution to Holt Renfrew executives.",
     ],
+    details:
+      "Conscia AI is a startup that provides a Product Data Layer and Experience Orchestration to big-name retailers like Dr. Martens, Lovesac, Jaguar Land Rover, and Holt Renfrew. Spearheading client delivery, I loved workshopping with clients and translating their requirements into full-scale production solutions for their product catalogues. Exposure to product architecture, stakeholder management, AI solutioning, and back-end implementation made it an invaluable experience.",
   },
   {
     company: "Marsh McLennan",
