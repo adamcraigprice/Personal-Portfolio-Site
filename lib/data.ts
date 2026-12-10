@@ -225,7 +225,7 @@ export const skillGroups: SkillGroup[] = [
 ];
 
 export type ProjectLink = {
-  label: "GitHub" | "DevPost";
+  label: "GitHub" | "DevPost" | "Showcase";
   href: string;
 };
 
@@ -235,9 +235,22 @@ export type Project = {
   description: string;
   tags: string[];
   links: ProjectLink[];
+  /** Featured projects render as a larger, full-width card above the rest. */
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
+  {
+    name: "Copia",
+    blurb: "Privacy-first budgeting app with an AI assistant",
+    description:
+      "A Django budgeting app that pulls bank and investment accounts into one view through Plaid and statement imports, shows what's safe to spend today, and has an AI assistant that only proposes changes users confirm.",
+    tags: ["Django", "Python", "PostgreSQL", "Plaid", "htmx", "Vercel"],
+    links: [
+      { label: "Showcase", href: "https://adamcraigprice.github.io/copia-showcase/" },
+    ],
+    featured: true,
+  },
   {
     name: "RepRight",
     blurb: "AI lifting-form coach",

@@ -1,6 +1,7 @@
-import { ArrowUpRight, Trophy } from "lucide-react";
+import { ArrowUpRight, Sparkles, Trophy } from "lucide-react";
 
 import { projects } from "@/lib/data";
+import { cn } from "@/lib/utils";
 import { GithubIcon } from "@/components/icons";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -10,6 +11,7 @@ import { Section } from "@/components/section";
 const linkIcons = {
   GitHub: GithubIcon,
   DevPost: Trophy,
+  Showcase: Sparkles,
 } as const;
 
 export function Projects() {
@@ -17,18 +19,55 @@ export function Projects() {
     <Section id="projects" heading="Projects" eyebrow="04 — Things I built">
       <ul className="grid gap-5 md:grid-cols-2">
         {projects.map((project, index) => (
-          <Reveal as="li" key={project.name} delay={index * 0.08}>
-            <Card interactive className="flex h-full flex-col p-6 md:p-7">
-              <div className="flex items-baseline justify-between gap-4">
-                <h3 className="text-lg font-semibold tracking-tight">
+          <Reveal
+            as="li"
+            key={project.name}
+            delay={index * 0.08}
+            className={cn(project.featured && "md:col-span-2")}
+          >
+            <Card
+              interactive
+              className={cn(
+                "flex h-full flex-col p-6 md:p-7",
+                project.featured && "border-accent/40 md:p-10",
+              )}
+            >
+              {project.featured ? (
+                <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+                  Featured project
+                </p>
+              ) : null}
+
+              <div
+                className={cn(
+                  "flex items-baseline justify-between gap-4",
+                  project.featured && "flex-col gap-2",
+                )}
+              >
+                <h3
+                  className={cn(
+                    "text-lg font-semibold tracking-tight",
+                    project.featured && "text-2xl md:text-3xl",
+                  )}
+                >
                   {project.name}
                 </h3>
-                <p className="font-mono text-xs text-muted-foreground">
+                <p
+                  className={cn(
+                    "font-mono text-xs text-muted-foreground",
+                    project.featured && "text-sm",
+                  )}
+                >
                   {project.blurb}
                 </p>
               </div>
 
-              <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+              <p
+                className={cn(
+                  "mt-4 text-sm leading-relaxed text-muted-foreground",
+                  project.featured && "max-w-3xl text-base",
+                )}
+              >
                 {project.description}
               </p>
 
