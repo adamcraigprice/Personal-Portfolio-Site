@@ -375,7 +375,7 @@ export const projects: Project[] = [
   {
     id: "repright",
     name: "RepRight",
-    blurb: "Real-time pose estimation with an LLM coach",
+    blurb: "Live pose estimation with an LLM coach",
     description:
       "Runs a pose-estimation neural network in the browser, turns body landmarks into joint angles in real time, and has an LLM coach each set from pose JSON instead of raw video. Built on a MediaPipe and OpenCV biomechanics pipeline at 90%+ precision on joint-angle detection.",
     tags: ["MediaPipe", "LLM coaching", "TypeScript", "React", "FastAPI", "MongoDB", "OpenCV"],
