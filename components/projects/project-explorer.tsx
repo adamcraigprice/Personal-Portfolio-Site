@@ -98,7 +98,7 @@ export function ProjectExplorer() {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActive(index)}
               className={cn(
-                "card-surface relative px-2 py-3 text-center md:px-5 md:py-4 md:text-left",
+                "card-surface relative flex flex-col px-2 py-3 text-center md:px-5 md:py-4 md:text-left",
                 selected
                   ? "border-accent/50"
                   : "hover:border-accent/40 hover:bg-card/60",
@@ -112,7 +112,7 @@ export function ProjectExplorer() {
                   className="absolute inset-0 rounded-xl bg-accent/10"
                 />
               ) : null}
-              <span className="relative block">
+              <span className="relative block w-full">
                 <span className="hidden items-baseline justify-between font-mono text-xs text-muted-foreground md:flex">
                   <span aria-hidden="true">{`0${index + 1}`}</span>
                   {project.featured ? (

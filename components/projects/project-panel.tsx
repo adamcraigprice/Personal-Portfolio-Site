@@ -36,7 +36,7 @@ export function ProjectPanel({ project }: { project: Project }) {
           )}
         </div>
 
-        <div className="flex min-w-0 flex-col p-6 md:p-8">
+        <div className="flex min-w-0 flex-col justify-center p-6 md:p-8">
           {project.featured ? (
             <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-accent">
               Featured project
@@ -73,7 +73,7 @@ export function ProjectPanel({ project }: { project: Project }) {
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-3 lg:mt-auto lg:pt-6">
+          <div className="mt-6 flex flex-wrap gap-3">
             {project.links.map((link, index) => {
               const { Icon, text } = linkStyles[link.label];
               return (

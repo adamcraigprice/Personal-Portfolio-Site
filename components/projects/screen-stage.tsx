@@ -52,9 +52,8 @@ export function ScreenStage({
     const dy = clientY - touch.current.y;
     if (Math.abs(dx) < SWIPE_DISTANCE || Math.abs(dx) < Math.abs(dy)) return;
     touch.current.swiped = true;
-    setIndex((current) =>
-      Math.min(screens.length - 1, Math.max(0, current + (dx < 0 ? 1 : -1))),
-    );
+    const step = dx < 0 ? 1 : -1;
+    setIndex((current) => (current + step + screens.length) % screens.length);
   };
 
   // A swipe that ends on a button shouldn't also press it.
@@ -216,10 +215,12 @@ function PhoneFan({ screens, index, onSelect, onEnlarge }: StageProps) {
     <div className="relative h-[420px] overflow-hidden sm:h-[490px]">
       <div
         aria-hidden="true"
-        className="absolute left-1/2 top-1/2 h-72 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-accent/20 blur-3xl"
+        className="absolute inset-0 bg-[radial-gradient(closest-side,hsl(var(--accent)/0.22),transparent)]"
       />
       {screens.map((screen, i) => {
-        const offset = i - index;
+        // Wrap around, so there's a phone on both sides of the first and last.
+        const half = Math.floor(screens.length / 2);
+        const offset = ((i - index + half + screens.length) % screens.length) - half;
         const distance = Math.abs(offset);
         const current = offset === 0;
         return (
@@ -237,7 +238,7 @@ function PhoneFan({ screens, index, onSelect, onEnlarge }: StageProps) {
               x: `${offset * 64}%`,
               rotate: offset * 5,
               scale: 1 - distance * 0.13,
-              opacity: distance > 2 ? 0 : 1 - distance * 0.4,
+              opacity: distance > 1 ? 0 : 1 - distance * 0.55,
             }}
             transition={
               prefersReducedMotion
