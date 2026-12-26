@@ -375,9 +375,9 @@ export const projects: Project[] = [
       },
     ],
     stats: [
-      { value: "2.3 s", label: "average LLM response per agent step" },
+      { value: "2.3 s", label: "average LLM response time" },
       { value: "10", label: "changes it can plan from one message" },
-      { value: "12 mo", label: "of cash flow simulated per what-if" },
+      { value: "12 mo", label: "of cash flow per simulation" },
     ],
     flow: [
       { title: "Ingest", detail: "Plaid cursor sync, ES256-verified webhooks, and CSV, OFX and PDF parsers" },
