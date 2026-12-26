@@ -276,7 +276,7 @@ export const projects: Project[] = [
     name: "Copia",
     blurb: "Tool-calling AI agent on a finance engine",
     description:
-      "A production LLM agent with 51 schema-validated tools, built on Django and PostgreSQL and running GPT-OSS 120B on Groq and Cloudflare Workers AI. The model plans and proposes budget changes, deterministic Python does all the math, and nothing is written until the user approves it.",
+      "A production LLM agent that turns plain language into validated budget changes, running GPT-OSS 120B on Groq and Cloudflare Workers AI over Django and PostgreSQL. It chains tool calls to plan a change, switches providers mid-conversation when one runs out, and writes nothing until the user approves.",
     tags: [
       "LLM agents",
       "Tool calling",
@@ -356,34 +356,34 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        metric: "50%+",
-        title: "Smaller prompts",
+        metric: "5x",
+        title: "Faster agent answers",
         detail:
-          "Picking tools for each turn cut the agent's first call from about 4,200 input tokens to 1,900 in live tests, inside a fixed 6,500-token budget.",
+          "Ranking every transaction inside one Python tool took \"where do I spend the most?\" from five model calls and about 54 seconds to two calls and 10.",
       },
       {
-        metric: "98%",
-        title: "Fewer SQL queries",
+        metric: "10x",
+        title: "Faster bulk imports",
         detail:
-          "Bulk writes took a 2,000-row statement import from 30,685 queries to 526, with validation and an audit event still on every row.",
+          "A 2,000-row statement went from 12 seconds and 30,685 SQL queries to 1.2 seconds and 526, with validation and an audit event still on every row.",
       },
       {
-        metric: "15",
-        title: "Models behind one gateway",
+        metric: "1.1 s",
+        title: "To label 270 transactions",
         detail:
-          "Four LLM providers share one interface with token-bucket pacing, automatic failover, strict JSON Schema checks and a 69-case eval suite.",
+          "The LLM classifies each merchant once and the answer fans out to every matching row, so one structured call does the work of 14.",
       },
     ],
     stats: [
-      { value: "51", label: "typed tools the agent can call" },
-      { value: "4,900+", label: "automated tests" },
-      { value: "100K+", label: "lines of Python, half of them tests" },
+      { value: "2.3 s", label: "average LLM response per agent step" },
+      { value: "10", label: "changes it can plan from one message" },
+      { value: "12 mo", label: "of cash flow simulated per what-if" },
     ],
     flow: [
       { title: "Ingest", detail: "Plaid cursor sync, ES256-verified webhooks, and CSV, OFX and PDF parsers" },
       { title: "Context", detail: "Cached profile, plus HMAC-SHA256 references in place of database IDs" },
       { title: "Scanner", detail: "Regex and Luhn checks block prompts holding any of nine identifier types" },
-      { title: "LLM agent", detail: "Up to five tool-calling rounds, at about 2.3 seconds a call" },
+      { title: "LLM agent", detail: "Chains up to five tool-calling rounds, and resumes after a rate limit" },
       { title: "Commit", detail: "Approved proposals apply in one audited PostgreSQL transaction" },
     ],
   },
