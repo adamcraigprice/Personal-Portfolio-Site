@@ -245,7 +245,10 @@ function PhoneFan({ screens, index, onSelect, onEnlarge }: StageProps) {
                 ? { duration: 0 }
                 : { type: "spring", stiffness: 260, damping: 30 }
             }
-            style={{ zIndex: screens.length - distance }}
+            style={{
+              zIndex: screens.length - distance,
+              pointerEvents: distance > 1 ? "none" : "auto",
+            }}
             className={cn(
               "absolute left-1/2 top-2 -ml-[98px] w-[196px] overflow-hidden rounded-[1.75rem] border-4 border-neutral-800 bg-neutral-800 shadow-xl sm:-ml-[115px] sm:w-[230px] dark:border-neutral-700",
               current ? "cursor-zoom-in" : "cursor-pointer",
