@@ -229,18 +229,48 @@ export type ProjectLink = {
   href: string;
 };
 
+/** One screenshot in a project's stage, plus the copy that goes with it. */
+export type ProjectScreen = {
+  id: string;
+  label: string;
+  caption: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Paths in /public/projects. Leave `dark` out if there is no dark version. */
+  light: string;
+  dark?: string;
+};
+
+/**
+ * The visual half of a project's panel.
+ * - `browser`: screenshots in a browser window
+ * - `phone`: screenshots in a fan of phones
+ * - `pose`: the interactive squat sketch (components/projects/pose-stage.tsx)
+ */
+export type ProjectStage =
+  | { kind: "browser" | "phone"; note: string; screens: ProjectScreen[] }
+  | { kind: "pose"; note: string };
+
 export type Project = {
+  id: string;
   name: string;
   blurb: string;
   description: string;
   tags: string[];
   links: ProjectLink[];
-  /** Featured projects render as a larger, full-width card above the rest. */
+  stage: ProjectStage;
+  /** Three short facts. Keep them checkable against the project itself. */
+  stats: { value: string; label: string }[];
+  /** How it works, in order. Drawn as a graph with a packet on the edges. */
+  flow: { title: string; detail: string }[];
+  /** Marks the project in the selector and its panel. */
   featured?: boolean;
 };
 
 export const projects: Project[] = [
   {
+    id: "copia",
     name: "Copia",
     blurb: "Privacy-first budgeting app with an AI assistant",
     description:
@@ -250,8 +280,81 @@ export const projects: Project[] = [
       { label: "Showcase", href: "https://adamcraigprice.github.io/copia-showcase/" },
     ],
     featured: true,
+    stage: {
+      kind: "browser",
+      note: "Real screens, made-up demo account",
+      screens: [
+        {
+          id: "home",
+          label: "Safe to spend",
+          caption:
+            "The home page opens on one number: what's left to spend today after money for funds and goals is set aside.",
+          alt: "Copia's home page with safe to spend today, the month-end projection, net worth, insight cards and spending by category.",
+          width: 1600,
+          height: 1543,
+          light: "/projects/copia/home-light.webp",
+          dark: "/projects/copia/home-dark.webp",
+        },
+        {
+          id: "budgets",
+          label: "Budgets",
+          caption:
+            "Daily, weekly and monthly budgets. Whatever's left over rolls into the next period.",
+          alt: "Copia's budgets page listing each category's budget, spending, days left and amount per day.",
+          width: 1600,
+          height: 1000,
+          light: "/projects/copia/budgets-light.webp",
+          dark: "/projects/copia/budgets-dark.webp",
+        },
+        {
+          id: "terms",
+          label: "Co-op terms",
+          caption:
+            "Income is stored as dated periods, so co-op terms and school terms both fit in the same plan.",
+          alt: "Copia's terms page comparing what each co-op and school term earned, spent and left over.",
+          width: 1600,
+          height: 1000,
+          light: "/projects/copia/terms-light.webp",
+          dark: "/projects/copia/terms-dark.webp",
+        },
+        {
+          id: "net-worth",
+          label: "Net worth",
+          caption:
+            "Cash, registered accounts and debt over a year, with US dollars converted at the Bank of Canada rate.",
+          alt: "Copia's net worth page with a bar chart of cash, registered accounts and debt by month.",
+          width: 1600,
+          height: 1000,
+          light: "/projects/copia/net-worth-light.webp",
+          dark: "/projects/copia/net-worth-dark.webp",
+        },
+        {
+          id: "assistant",
+          label: "AI assistant",
+          caption:
+            "Tell it about a new job in plain words and it proposes the change with its effect worked out. Nothing applies until you confirm.",
+          alt: "Copia's assistant proposing a new co-op income, with a month-by-month preview and buttons to confirm or reject it.",
+          width: 1600,
+          height: 2130,
+          light: "/projects/copia/assistant-light.webp",
+        },
+      ],
+    },
+    stats: [
+      { value: "3,900+", label: "automated tests" },
+      { value: "9", label: "kinds of identifiers blocked before the AI" },
+      { value: "0", label: "ways to move money" },
+    ],
+    flow: [
+      { title: "Bank data", detail: "Plaid, read-only, or CSV and PDF statements" },
+      { title: "Django", detail: "Queries scoped to the user, sensitive fields encrypted" },
+      { title: "Scanner", detail: "Stops banking identifiers before a prompt is sent" },
+      { title: "Assistant", detail: "Suggests a change while Python does the math" },
+      { title: "You", detail: "Confirm it, or nothing happens" },
+    ],
   },
   {
+    id: "repright",
     name: "RepRight",
     blurb: "AI lifting-form coach",
     description:
@@ -260,13 +363,93 @@ export const projects: Project[] = [
     links: [
       { label: "DevPost", href: "https://devpost.com/software/exersize-form-analyzer" },
     ],
+    stage: {
+      kind: "pose",
+      note: "Illustration using the app's own thresholds and cues",
+    },
+    stats: [
+      { value: "2", label: "exercises, squats and push-ups" },
+      { value: "5", label: "form checks on every rep" },
+      { value: "0", label: "video frames sent to the server" },
+    ],
+    flow: [
+      { title: "Webcam", detail: "Video never leaves the device" },
+      { title: "MediaPipe", detail: "Tracks body landmarks in the browser" },
+      { title: "Form checks", detail: "Depth, knees, torso, heels and symmetry" },
+      { title: "FastAPI", detail: "Gets a small JSON summary of the set" },
+      { title: "AI coach", detail: "Writes up what to fix before the next set" },
+    ],
   },
   {
+    id: "cadence",
     name: "Cadence",
-    blurb: "Shared health tracking PWA",
+    blurb: "Private period tracker for two",
     description:
-      "A private multi-app platform where paired users track health data, shared calendars, and wishlists from one mobile-first PWA, built as a pnpm monorepo with role-scoped auth isolating each user's data.",
+      "A calm, mobile-first period tracker built for exactly two accounts. It draws the current cycle as a ring, gives the next period as an honest range instead of a single date, and is the first app in a pnpm monorepo that shares one database and one sign-in.",
     tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js"],
-    links: [{ label: "GitHub", href: "https://github.com/AdamCraigPrice/Cadence" }],
+    links: [
+      { label: "Showcase", href: "https://adamcraigprice.github.io/Cadence/" },
+      { label: "GitHub", href: "https://github.com/AdamCraigPrice/Cadence" },
+    ],
+    stage: {
+      kind: "phone",
+      note: "Real screens, made-up demo account",
+      screens: [
+        {
+          id: "today",
+          label: "Today",
+          caption:
+            "One slice per day, coloured by phase. Solid days have happened and pale ones are estimates.",
+          alt: "Cadence's Today screen: a ring showing cycle day 17, with the next period and fertile window as date ranges below.",
+          width: 500,
+          height: 992,
+          light: "/projects/cadence/today-light.webp",
+          dark: "/projects/cadence/today-dark.webp",
+        },
+        {
+          id: "calendar",
+          label: "Calendar",
+          caption: "The month coloured by phase. Tap any day to log it.",
+          alt: "Cadence's calendar for December with each day coloured by cycle phase.",
+          width: 500,
+          height: 992,
+          light: "/projects/cadence/calendar-light.webp",
+          dark: "/projects/cadence/calendar-dark.webp",
+        },
+        {
+          id: "log",
+          label: "Logging",
+          caption: "Flow, symptoms, mood and a note, all in one sheet.",
+          alt: "Cadence's sheet for logging a day, with buttons for flow, symptoms and mood.",
+          width: 500,
+          height: 992,
+          light: "/projects/cadence/log-light.webp",
+          dark: "/projects/cadence/log-dark.webp",
+        },
+        {
+          id: "insights",
+          label: "Insights",
+          caption:
+            "Averages, how much cycles vary, and the phase each symptom tends to show up in.",
+          alt: "Cadence's insights screen with cycle averages, a bar chart of recent cycle lengths and common symptoms.",
+          width: 500,
+          height: 992,
+          light: "/projects/cadence/insights-light.webp",
+          dark: "/projects/cadence/insights-dark.webp",
+        },
+      ],
+    },
+    stats: [
+      { value: "2", label: "accounts, and no sign-up page" },
+      { value: "6", label: "past cycles behind each estimate" },
+      { value: "0", label: "trackers or third-party scripts" },
+    ],
+    flow: [
+      { title: "Day log", detail: "Flow, symptoms, mood and a note" },
+      { title: "Cycles", detail: "Rebuilt from the logs on every save" },
+      { title: "Average", detail: "Rolls over the last six cycles" },
+      { title: "Phases", detail: "Worked out fresh, never stored" },
+      { title: "Range", detail: "Shortest to longest, never one exact date" },
+    ],
   },
 ];

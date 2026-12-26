@@ -51,11 +51,26 @@ const config: Config = {
           from: { opacity: "0", transform: "translateY(24px)" },
           to: { opacity: "1", transform: "translateY(0)" },
         },
+        // The packet on the project flow diagram: across on wide screens, down on
+        // narrow ones. Each edge gets a quarter of the loop, so staggering the
+        // edges by a quarter reads as one packet moving through the graph.
+        "packet-x": {
+          "0%": { left: "0%", opacity: "0" },
+          "3%, 22%": { opacity: "1" },
+          "25%, 100%": { left: "100%", opacity: "0" },
+        },
+        "packet-y": {
+          "0%": { top: "0%", opacity: "0" },
+          "3%, 22%": { opacity: "1" },
+          "25%, 100%": { top: "100%", opacity: "0" },
+        },
       },
       animation: {
         "drift-a": "drift-a 24s ease-in-out infinite",
         "drift-b": "drift-b 31s ease-in-out infinite",
         "fade-up": "fade-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "packet-x": "packet-x 5s linear infinite both",
+        "packet-y": "packet-y 5s linear infinite both",
       },
     },
   },

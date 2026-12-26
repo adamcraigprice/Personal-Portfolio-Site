@@ -36,7 +36,7 @@ npm run lint      # ESLint
 | About narrative + education card | `about` (school logo: `about.education.logo`) |
 | Experience cards (summary + expandable bullets) | `experience` (company logo: `logo`) |
 | Technology chips by category | `skillGroups` |
-| Project cards, tags, and links | `projects` |
+| Projects: copy, screenshots, numbers, flow steps, and links | `projects` |
 | Resume download buttons | `resumes` |
 
 Adding a nav tab requires a matching section `id` on the page — `navItems[].id` must equal the `id` passed to `<Section>` in `components/sections/`.
@@ -63,6 +63,24 @@ Company and school logos live in `public/logos/` and are referenced by path from
 To swap or add one: drop the file in `public/logos/` and point the `logo` field at it (e.g. `"/logos/acme.png"`). Transparent PNG or SVG, roughly square, ~256px is plenty — they render at about 32px.
 
 Every logo sits on a light tile ([`components/logo-tile.tsx`](components/logo-tile.tsx)). That isn't only decoration: the Marsh McLennan and Waterloo marks are near-black and would disappear against the dark card, so the tile keeps all of them legible in both themes.
+
+---
+
+## Projects
+
+The Projects section is a selector over one large panel. Each project has a **stage** (the visual half), three short facts, its stack and links, and a five-step "how it flows" graph. All of it comes from `projects` in `lib/data.ts`.
+
+| `stage.kind` | What it shows |
+| --- | --- |
+| `browser` | Screenshots in a browser window (Copia) |
+| `phone` | Screenshots in a fan of phones (Cadence) |
+| `pose` | The interactive squat sketch in [`components/projects/pose-stage.tsx`](components/projects/pose-stage.tsx) (RepRight) |
+
+**To add a screen**, put a light and a dark version in `public/projects/<project>/` and add an entry to that project's `screens`. Leave `dark` out if there isn't one. Browser shots are 1600px wide and phone shots are 500 × 992.
+
+**To add a project**, add an entry to `projects`. The selector is laid out for three, so a fourth means changing `grid-cols-3` in [`components/projects/project-explorer.tsx`](components/projects/project-explorer.tsx).
+
+The Copia and Cadence screens come from their showcases and use made-up demo accounts. The RepRight skeleton is an illustration, but its limits and coaching cues are copied from the app's squat checks.
 
 ---
 
@@ -107,6 +125,7 @@ components/
   icons.tsx             inline GitHub / LinkedIn marks
   theme-provider.tsx    next-themes wrapper
   theme-toggle.tsx      dark/light toggle
+  projects/             project selector, stages, and flow diagram
   sections/             hero, about, resume, experience, projects, contact
   ui/                   shadcn primitives (button, card, badge)
 hooks/
@@ -116,6 +135,7 @@ lib/
   utils.ts              cn() class helper
 public/                 resume PDFs
   logos/                company + university logos
+  projects/             project screenshots, light and dark
 ```
 
 ## Background
@@ -141,4 +161,4 @@ The field draws across the whole page, behind text included — it is not cut ou
 
 ## Accessibility
 
-Semantic landmarks, a single `h1`, a skip-to-content link, `aria-current` on the active nav tab, `aria-expanded`/`aria-controls` on the experience disclosures and mobile menu, visible focus rings throughout, and a `prefers-reduced-motion` guard that disables the background drift and scroll reveals.
+Semantic landmarks, a single `h1`, a skip-to-content link, `aria-current` on the active nav tab, `aria-expanded`/`aria-controls` on the experience disclosures and mobile menu, an arrow-key tab set for the project selector, native dialogs for enlarged screenshots, visible focus rings throughout, and a `prefers-reduced-motion` guard that disables the background drift, scroll reveals, and project animations.
