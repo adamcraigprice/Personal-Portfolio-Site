@@ -16,7 +16,8 @@ const linkStyles = {
 } as const;
 
 /**
- * One project: its stage, the story beside it, and how it works underneath.
+ * One project: its stage, the summary beside it, then the engineering and how
+ * it flows underneath.
  * `animate-fade-up` replays each time the panel goes from hidden to shown.
  */
 export function ProjectPanel({ project }: { project: Project }) {
@@ -96,6 +97,24 @@ export function ProjectPanel({ project }: { project: Project }) {
             })}
           </div>
         </div>
+      </div>
+
+      <div className="border-t border-border/60 p-6 md:p-8">
+        <h4 className="mb-6 font-mono text-xs uppercase tracking-[0.2em] text-accent">
+          Under the hood
+        </h4>
+        <ul className="grid gap-6 md:grid-cols-3 md:gap-8">
+          {project.highlights.map((highlight) => (
+            <li key={highlight.title}>
+              <p className="text-sm font-semibold tracking-tight">
+                {highlight.title}
+              </p>
+              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                {highlight.detail}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="border-t border-border/60 p-6 md:p-8">

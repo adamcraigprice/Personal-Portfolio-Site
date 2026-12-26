@@ -260,6 +260,8 @@ export type Project = {
   tags: string[];
   links: ProjectLink[];
   stage: ProjectStage;
+  /** The engineering worth reading about. Check each one against the code. */
+  highlights: { title: string; detail: string }[];
   /** Three short facts. Keep them checkable against the project itself. */
   stats: { value: string; label: string }[];
   /** How it works, in order. Drawn as a graph with a packet on the edges. */
@@ -272,10 +274,10 @@ export const projects: Project[] = [
   {
     id: "copia",
     name: "Copia",
-    blurb: "Privacy-first budgeting app with an AI assistant",
+    blurb: "Tool-calling AI agent on a finance engine",
     description:
-      "A Django budgeting app that pulls bank and investment accounts into one view through Plaid and statement imports, shows what's safe to spend today, and has an AI assistant that only proposes changes users confirm.",
-    tags: ["Django", "Python", "PostgreSQL", "Plaid", "htmx", "Vercel"],
+      "An LLM agent with 51 schema-validated tools on top of a Django budgeting engine. The model reasons and proposes, deterministic Python does all the math, and nothing is written until the user approves it.",
+    tags: ["LLM agents", "Tool calling", "Python", "Django", "PostgreSQL", "Plaid", "htmx"],
     links: [
       { label: "Showcase", href: "https://adamcraigprice.github.io/copia-showcase/" },
     ],
@@ -288,7 +290,7 @@ export const projects: Project[] = [
           id: "home",
           label: "Safe to spend",
           caption:
-            "The home page opens on one number: what's left to spend today after money for funds and goals is set aside.",
+            "Safe to spend is worked out from budgets, rollovers, funds and goals in exact decimal arithmetic. The agent reads the same number through a tool.",
           alt: "Copia's home page with safe to spend today, the month-end projection, net worth, insight cards and spending by category.",
           width: 1600,
           height: 1543,
@@ -299,7 +301,7 @@ export const projects: Project[] = [
           id: "budgets",
           label: "Budgets",
           caption:
-            "Daily, weekly and monthly budgets. Whatever's left over rolls into the next period.",
+            "A daily job settles each closed period and carries the balance forward. Editing an old transaction re-settles every period after it.",
           alt: "Copia's budgets page listing each category's budget, spending, days left and amount per day.",
           width: 1600,
           height: 1000,
@@ -310,7 +312,7 @@ export const projects: Project[] = [
           id: "terms",
           label: "Co-op terms",
           caption:
-            "Income is stored as dated periods, so co-op terms and school terms both fit in the same plan.",
+            "Income is modelled as dated periods, so co-op and school terms share one projection that the agent can query and propose changes to.",
           alt: "Copia's terms page comparing what each co-op and school term earned, spent and left over.",
           width: 1600,
           height: 1000,
@@ -321,7 +323,7 @@ export const projects: Project[] = [
           id: "net-worth",
           label: "Net worth",
           caption:
-            "Cash, registered accounts and debt over a year, with US dollars converted at the Bank of Canada rate.",
+            "Point-in-time balances rebuilt from snapshots across cash, registered accounts and debt, with USD converted at each date's Bank of Canada rate.",
           alt: "Copia's net worth page with a bar chart of cash, registered accounts and debt by month.",
           width: 1600,
           height: 1000,
@@ -332,7 +334,7 @@ export const projects: Project[] = [
           id: "assistant",
           label: "AI assistant",
           caption:
-            "Tell it about a new job in plain words and it proposes the change with its effect worked out. Nothing applies until you confirm.",
+            "One plain sentence becomes a typed tool call. Python validates it, simulates the effect on the plan and holds it as a proposal until it's confirmed.",
           alt: "Copia's assistant proposing a new co-op income, with a month-by-month preview and buttons to confirm or reject it.",
           width: 1600,
           height: 2130,
@@ -340,26 +342,43 @@ export const projects: Project[] = [
         },
       ],
     },
+    highlights: [
+      {
+        title: "Agent loop with a token budget",
+        detail:
+          "Up to five model calls per question. Tools are grouped and picked for each turn, so every call fits a budget of about 6,500 tokens.",
+      },
+      {
+        title: "Grounded answers",
+        detail:
+          "Figures in each answer are checked against the profile and tool results. Any the app didn't compute are flagged to the user.",
+      },
+      {
+        title: "Multi-provider LLM gateway",
+        detail:
+          "Four providers behind one interface, with rate-limit pacing, failover on daily limits, strict JSON Schema checks and a full call log.",
+      },
+    ],
     stats: [
-      { value: "3,900+", label: "automated tests" },
-      { value: "9", label: "kinds of identifiers blocked before the AI" },
-      { value: "0", label: "ways to move money" },
+      { value: "51", label: "typed tools the agent can call" },
+      { value: "69", label: "cases in the agent's eval suite" },
+      { value: "4,900+", label: "automated tests" },
     ],
     flow: [
-      { title: "Bank data", detail: "Plaid, read-only, or CSV and PDF statements" },
-      { title: "Django", detail: "Queries scoped to the user, sensitive fields encrypted" },
-      { title: "Scanner", detail: "Stops banking identifiers before a prompt is sent" },
-      { title: "Assistant", detail: "Suggests a change while Python does the math" },
-      { title: "You", detail: "Confirm it, or nothing happens" },
+      { title: "Ingest", detail: "Plaid cursor sync, signed webhooks, and CSV, OFX and PDF parsers" },
+      { title: "Context", detail: "Cached profile, plus hashed references in place of database IDs" },
+      { title: "Scanner", detail: "Blocks any prompt holding one of nine kinds of identifiers" },
+      { title: "LLM agent", detail: "Calls tools in a loop, with every argument schema-checked" },
+      { title: "Commit", detail: "Approved proposals apply in one audited transaction" },
     ],
   },
   {
     id: "repright",
     name: "RepRight",
-    blurb: "AI lifting-form coach",
+    blurb: "Real-time pose estimation with an LLM coach",
     description:
-      "Scores lifting technique from live video using a MediaPipe and OpenCV biomechanics pipeline at 90%+ precision on joint-angle detection, with LLM-generated coaching served over FastAPI from extracted pose JSON rather than raw video.",
-    tags: ["React", "FastAPI", "MongoDB", "OpenCV", "MediaPipe"],
+      "Runs a pose-estimation neural network in the browser, turns body landmarks into joint angles in real time, and has an LLM coach each set from pose JSON instead of raw video. Built on a MediaPipe and OpenCV biomechanics pipeline at 90%+ precision on joint-angle detection.",
+    tags: ["MediaPipe", "LLM coaching", "TypeScript", "React", "FastAPI", "MongoDB", "OpenCV"],
     links: [
       { label: "DevPost", href: "https://devpost.com/software/exersize-form-analyzer" },
     ],
@@ -367,26 +386,43 @@ export const projects: Project[] = [
       kind: "pose",
       note: "Illustration using the app's own thresholds and cues",
     },
+    highlights: [
+      {
+        title: "On-device inference",
+        detail:
+          "MediaPipe's pose network runs client-side through WebAssembly with GPU acceleration, so only derived metrics ever reach the server.",
+      },
+      {
+        title: "Rep segmentation",
+        detail:
+          "Smoothed hip velocity drives a three-phase state machine, and knee angles from 3D landmarks reject movement that isn't a real squat.",
+      },
+      {
+        title: "LLM feedback loop",
+        detail:
+          "Every fifth rep, per-rep metrics go to the model as JSON. Its structured reply is read aloud mid-set with text-to-speech.",
+      },
+    ],
     stats: [
-      { value: "2", label: "exercises, squats and push-ups" },
-      { value: "5", label: "form checks on every rep" },
+      { value: "12", label: "joints tracked in 2D and 3D" },
+      { value: "20 FPS", label: "target rate for in-browser inference" },
       { value: "0", label: "video frames sent to the server" },
     ],
     flow: [
-      { title: "Webcam", detail: "Video never leaves the device" },
-      { title: "MediaPipe", detail: "Tracks body landmarks in the browser" },
-      { title: "Form checks", detail: "Depth, knees, torso, heels and symmetry" },
-      { title: "FastAPI", detail: "Gets a small JSON summary of the set" },
-      { title: "AI coach", detail: "Writes up what to fix before the next set" },
+      { title: "Webcam", detail: "Frames are sampled locally and never uploaded" },
+      { title: "Pose model", detail: "A neural network returns 2D and 3D landmarks" },
+      { title: "Signal", detail: "Exponential smoothing, then a state machine finds each rep" },
+      { title: "Form checks", detail: "Depth, knees, torso, heels and symmetry become metrics" },
+      { title: "LLM coach", detail: "FastAPI sends pose JSON and gets structured cues back" },
     ],
   },
   {
     id: "cadence",
     name: "Cadence",
-    blurb: "Private period tracker for two",
+    blurb: "Prediction engine in a TypeScript monorepo",
     description:
-      "A calm, mobile-first period tracker built for exactly two accounts. It draws the current cycle as a ring, gives the next period as an honest range instead of a single date, and is the first app in a pnpm monorepo that shares one database and one sign-in.",
-    tags: ["Next.js", "TypeScript", "Prisma", "PostgreSQL", "Auth.js"],
+      "A full-stack period tracker built around a pure, unit-tested prediction engine. Cycles are derived from raw daily logs and rebuilt in a single transaction on every save, and forecasts come out as ranges rather than single dates.",
+    tags: ["TypeScript", "Next.js", "React Server Components", "Prisma", "PostgreSQL", "Auth.js"],
     links: [
       { label: "Showcase", href: "https://adamcraigprice.github.io/Cadence/" },
       { label: "GitHub", href: "https://github.com/AdamCraigPrice/Cadence" },
@@ -399,7 +435,7 @@ export const projects: Project[] = [
           id: "today",
           label: "Today",
           caption:
-            "One slice per day, coloured by phase. Solid days have happened and pale ones are estimates.",
+            "A hand-built SVG ring with one arc per day. Solid arcs are logged history and pale ones come from the prediction engine.",
           alt: "Cadence's Today screen: a ring showing cycle day 17, with the next period and fertile window as date ranges below.",
           width: 500,
           height: 992,
@@ -409,7 +445,7 @@ export const projects: Project[] = [
         {
           id: "calendar",
           label: "Calendar",
-          caption: "The month coloured by phase. Tap any day to log it.",
+          caption: "Phases are recomputed by pure functions on every request and never stored, so the calendar can't go stale.",
           alt: "Cadence's calendar for December with each day coloured by cycle phase.",
           width: 500,
           height: 992,
@@ -419,7 +455,7 @@ export const projects: Project[] = [
         {
           id: "log",
           label: "Logging",
-          caption: "Flow, symptoms, mood and a note, all in one sheet.",
+          caption: "Saving calls a server action that validates the entry, regroups the full history and rewrites it in one transaction.",
           alt: "Cadence's sheet for logging a day, with buttons for flow, symptoms and mood.",
           width: 500,
           height: 992,
@@ -430,7 +466,7 @@ export const projects: Project[] = [
           id: "insights",
           label: "Insights",
           caption:
-            "Averages, how much cycles vary, and the phase each symptom tends to show up in.",
+            "Server-rendered stats: a six-cycle average, the spread, and a tally of which phase each symptom falls in most.",
           alt: "Cadence's insights screen with cycle averages, a bar chart of recent cycle lengths and common symptoms.",
           width: 500,
           height: 992,
@@ -439,17 +475,34 @@ export const projects: Project[] = [
         },
       ],
     },
+    highlights: [
+      {
+        title: "Derived state",
+        detail:
+          "Cycles are never edited by hand. Each save regenerates them from the logs, so edits, back-fills and imports can't leave them out of step.",
+      },
+      {
+        title: "Statistical forecasting",
+        detail:
+          "A rolling six-cycle average with a min-to-max range, plus the most frequent flow level seen on each day of past periods.",
+      },
+      {
+        title: "Schema-free import",
+        detail:
+          "A client-side parser pattern-matches exports that have no published schema, and lists what it can't map instead of guessing.",
+      },
+    ],
     stats: [
-      { value: "2", label: "accounts, and no sign-up page" },
-      { value: "6", label: "past cycles behind each estimate" },
-      { value: "0", label: "trackers or third-party scripts" },
+      { value: "6", label: "cycles in the rolling prediction window" },
+      { value: "27", label: "tests on the engine and the importer" },
+      { value: "0", label: "third-party scripts or trackers" },
     ],
     flow: [
-      { title: "Day log", detail: "Flow, symptoms, mood and a note" },
-      { title: "Cycles", detail: "Rebuilt from the logs on every save" },
-      { title: "Average", detail: "Rolls over the last six cycles" },
-      { title: "Phases", detail: "Worked out fresh, never stored" },
-      { title: "Range", detail: "Shortest to longest, never one exact date" },
+      { title: "Server action", detail: "Checks the session and validates one day's log" },
+      { title: "Grouping", detail: "A gap of more than 10 days starts a new cycle" },
+      { title: "Transaction", detail: "Every cycle is rewritten at once in Postgres" },
+      { title: "Phase engine", detail: "Pure functions label each day on request" },
+      { title: "Forecast", detail: "Shortest to longest of the last six cycles" },
     ],
   },
 ];

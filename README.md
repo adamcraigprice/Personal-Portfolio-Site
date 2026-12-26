@@ -68,7 +68,7 @@ Every logo sits on a light tile ([`components/logo-tile.tsx`](components/logo-ti
 
 ## Projects
 
-The Projects section is a selector over one large panel. Each project has a **stage** (the visual half), three short facts, its stack and links, and a five-step "how it flows" graph. All of it comes from `projects` in `lib/data.ts`.
+The Projects section is a selector over one large panel. Each project has a **stage** (the visual half), a two-sentence summary, three short facts, its stack and links, three "under the hood" highlights, and a five-step "how it flows" graph. All of it comes from `projects` in `lib/data.ts`.
 
 | `stage.kind` | What it shows |
 | --- | --- |
@@ -79,6 +79,8 @@ The Projects section is a selector over one large panel. Each project has a **st
 **To add a screen**, put a light and a dark version in `public/projects/<project>/` and add an entry to that project's `screens`. Leave `dark` out if there isn't one. Browser shots are 1600px wide and phone shots are 500 × 992.
 
 **To add a project**, add an entry to `projects`. The selector is laid out for three, so a fourth means changing `grid-cols-3` in [`components/projects/project-explorer.tsx`](components/projects/project-explorer.tsx).
+
+The copy leads with the engineering, and with the AI where a project has it (Copia and RepRight). Every number and technical claim should be checkable in that project's own code.
 
 The Copia and Cadence screens come from their showcases and use made-up demo accounts. The RepRight skeleton is an illustration, but its limits and coaching cues are copied from the app's squat checks.
 
