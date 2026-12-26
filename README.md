@@ -68,7 +68,7 @@ Every logo sits on a light tile ([`components/logo-tile.tsx`](components/logo-ti
 
 ## Projects
 
-The Projects section is a selector over one large panel. Each project has a **stage** (the visual half), a two-sentence summary, three short facts, its stack and links, three "under the hood" highlights, and a five-step "how it flows" graph. All of it comes from `projects` in `lib/data.ts`.
+The Projects section is a selector over one large panel. Each project has a **stage** (the visual half), a two-sentence summary, three short facts, its stack and links, three "under the hood" highlights that each lead with a number, and a five-step "how it flows" graph. All of it comes from `projects` in `lib/data.ts`.
 
 | `stage.kind` | What it shows |
 | --- | --- |

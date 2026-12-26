@@ -106,7 +106,10 @@ export function ProjectPanel({ project }: { project: Project }) {
         <ul className="grid gap-6 md:grid-cols-3 md:gap-8">
           {project.highlights.map((highlight) => (
             <li key={highlight.title}>
-              <p className="text-sm font-semibold tracking-tight">
+              <p className="text-2xl font-semibold tracking-tight text-accent md:text-3xl">
+                {highlight.metric}
+              </p>
+              <p className="mt-1 text-sm font-semibold tracking-tight">
                 {highlight.title}
               </p>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">

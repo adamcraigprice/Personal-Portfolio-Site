@@ -260,8 +260,8 @@ export type Project = {
   tags: string[];
   links: ProjectLink[];
   stage: ProjectStage;
-  /** The engineering worth reading about. Check each one against the code. */
-  highlights: { title: string; detail: string }[];
+  /** The engineering, each led by a number. Check them against the code. */
+  highlights: { metric: string; title: string; detail: string }[];
   /** Three short facts. Keep them checkable against the project itself. */
   stats: { value: string; label: string }[];
   /** How it works, in order. Drawn as a graph with a packet on the edges. */
@@ -276,8 +276,20 @@ export const projects: Project[] = [
     name: "Copia",
     blurb: "Tool-calling AI agent on a finance engine",
     description:
-      "An LLM agent with 51 schema-validated tools on top of a Django budgeting engine. The model reasons and proposes, deterministic Python does all the math, and nothing is written until the user approves it.",
-    tags: ["LLM agents", "Tool calling", "Python", "Django", "PostgreSQL", "Plaid", "htmx"],
+      "A production LLM agent with 51 schema-validated tools, built on Django and PostgreSQL and running GPT-OSS 120B on Groq and Cloudflare Workers AI. The model plans and proposes budget changes, deterministic Python does all the math, and nothing is written until the user approves it.",
+    tags: [
+      "LLM agents",
+      "Tool calling",
+      "GPT-OSS 120B",
+      "Groq",
+      "Cloudflare Workers AI",
+      "Python",
+      "Django",
+      "PostgreSQL",
+      "Plaid API",
+      "htmx",
+      "pytest",
+    ],
     links: [
       { label: "Showcase", href: "https://adamcraigprice.github.io/copia-showcase/" },
     ],
@@ -344,32 +356,35 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        title: "Agent loop with a token budget",
+        metric: "50%+",
+        title: "Smaller prompts",
         detail:
-          "Up to five model calls per question. Tools are grouped and picked for each turn, so every call fits a budget of about 6,500 tokens.",
+          "Picking tools for each turn cut the agent's first call from about 4,200 input tokens to 1,900 in live tests, inside a fixed 6,500-token budget.",
       },
       {
-        title: "Grounded answers",
+        metric: "98%",
+        title: "Fewer SQL queries",
         detail:
-          "Figures in each answer are checked against the profile and tool results. Any the app didn't compute are flagged to the user.",
+          "Bulk writes took a 2,000-row statement import from 30,685 queries to 526, with validation and an audit event still on every row.",
       },
       {
-        title: "Multi-provider LLM gateway",
+        metric: "15",
+        title: "Models behind one gateway",
         detail:
-          "Four providers behind one interface, with rate-limit pacing, failover on daily limits, strict JSON Schema checks and a full call log.",
+          "Four LLM providers share one interface with token-bucket pacing, automatic failover, strict JSON Schema checks and a 69-case eval suite.",
       },
     ],
     stats: [
       { value: "51", label: "typed tools the agent can call" },
-      { value: "69", label: "cases in the agent's eval suite" },
       { value: "4,900+", label: "automated tests" },
+      { value: "100K+", label: "lines of Python, half of them tests" },
     ],
     flow: [
-      { title: "Ingest", detail: "Plaid cursor sync, signed webhooks, and CSV, OFX and PDF parsers" },
-      { title: "Context", detail: "Cached profile, plus hashed references in place of database IDs" },
-      { title: "Scanner", detail: "Blocks any prompt holding one of nine kinds of identifiers" },
-      { title: "LLM agent", detail: "Calls tools in a loop, with every argument schema-checked" },
-      { title: "Commit", detail: "Approved proposals apply in one audited transaction" },
+      { title: "Ingest", detail: "Plaid cursor sync, ES256-verified webhooks, and CSV, OFX and PDF parsers" },
+      { title: "Context", detail: "Cached profile, plus HMAC-SHA256 references in place of database IDs" },
+      { title: "Scanner", detail: "Regex and Luhn checks block prompts holding any of nine identifier types" },
+      { title: "LLM agent", detail: "Up to five tool-calling rounds, at about 2.3 seconds a call" },
+      { title: "Commit", detail: "Approved proposals apply in one audited PostgreSQL transaction" },
     ],
   },
   {
@@ -377,8 +392,19 @@ export const projects: Project[] = [
     name: "RepRight",
     blurb: "Live pose estimation with an LLM coach",
     description:
-      "Runs a pose-estimation neural network in the browser, turns body landmarks into joint angles in real time, and has an LLM coach each set from pose JSON instead of raw video. Built on a MediaPipe and OpenCV biomechanics pipeline at 90%+ precision on joint-angle detection.",
-    tags: ["MediaPipe", "LLM coaching", "TypeScript", "React", "FastAPI", "MongoDB", "OpenCV"],
+      "Runs a MediaPipe pose-estimation network in the browser on WebAssembly and the GPU, turns body landmarks into joint angles in real time, and has GPT-4o mini coach each set from pose JSON. Built on a MediaPipe and OpenCV biomechanics pipeline at 90%+ precision on joint-angle detection.",
+    tags: [
+      "MediaPipe",
+      "GPT-4o mini",
+      "ElevenLabs",
+      "WebAssembly",
+      "TypeScript",
+      "React",
+      "FastAPI",
+      "MongoDB",
+      "Auth0",
+      "OpenCV",
+    ],
     links: [
       { label: "DevPost", href: "https://devpost.com/software/exersize-form-analyzer" },
     ],
@@ -388,32 +414,35 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        title: "On-device inference",
+        metric: "99%+",
+        title: "Less data than video",
         detail:
-          "MediaPipe's pose network runs client-side through WebAssembly with GPU acceleration, so only derived metrics ever reach the server.",
+          "Inference stays on the device and each rep is reduced to about 1 KB of JSON, a tiny fraction of streaming the same set in 720p.",
       },
       {
-        title: "Rep segmentation",
+        metric: "70°",
+        title: "Knee-bend gate on every rep",
         detail:
-          "Smoothed hip velocity drives a three-phase state machine, and knee angles from 3D landmarks reject movement that isn't a real squat.",
+          "A three-phase state machine segments reps from smoothed hip velocity, and 3D knee angles reject any squat with less bend than that.",
       },
       {
-        title: "LLM feedback loop",
+        metric: "5 reps",
+        title: "Between AI coaching calls",
         detail:
-          "Every fifth rep, per-rep metrics go to the model as JSON. Its structured reply is read aloud mid-set with text-to-speech.",
+          "FastAPI sends per-rep metrics to the LLM, which replies in structured JSON, and ElevenLabs reads the advice aloud mid-set.",
       },
     ],
     stats: [
-      { value: "12", label: "joints tracked in 2D and 3D" },
+      { value: "60", label: "joint coordinates read per frame" },
       { value: "20 FPS", label: "target rate for in-browser inference" },
       { value: "0", label: "video frames sent to the server" },
     ],
     flow: [
-      { title: "Webcam", detail: "Frames are sampled locally and never uploaded" },
-      { title: "Pose model", detail: "A neural network returns 2D and 3D landmarks" },
+      { title: "Webcam", detail: "720p frames are sampled locally and never uploaded" },
+      { title: "Pose model", detail: "MediaPipe returns 12 joints in 2D and 3D" },
       { title: "Signal", detail: "Exponential smoothing, then a state machine finds each rep" },
-      { title: "Form checks", detail: "Depth, knees, torso, heels and symmetry become metrics" },
-      { title: "LLM coach", detail: "FastAPI sends pose JSON and gets structured cues back" },
+      { title: "Form checks", detail: "Five checks turn joint positions into scored metrics" },
+      { title: "LLM coach", detail: "GPT-4o mini returns structured cues through FastAPI" },
     ],
   },
   {
@@ -421,8 +450,18 @@ export const projects: Project[] = [
     name: "Cadence",
     blurb: "Prediction engine in a TypeScript monorepo",
     description:
-      "A full-stack period tracker built around a pure, unit-tested prediction engine. Cycles are derived from raw daily logs and rebuilt in a single transaction on every save, and forecasts come out as ranges rather than single dates.",
-    tags: ["TypeScript", "Next.js", "React Server Components", "Prisma", "PostgreSQL", "Auth.js"],
+      "A full-stack period tracker on Next.js 15, React 19 and PostgreSQL, built around a pure, unit-tested prediction engine. Every save rebuilds all derived state in a single transaction, and forecasts come out as ranges rather than single dates.",
+    tags: [
+      "TypeScript",
+      "Next.js 15",
+      "React 19",
+      "React Server Components",
+      "Prisma 6",
+      "PostgreSQL",
+      "Auth.js 5",
+      "Tailwind CSS 4",
+      "pnpm",
+    ],
     links: [
       { label: "Showcase", href: "https://adamcraigprice.github.io/Cadence/" },
       { label: "GitHub", href: "https://github.com/AdamCraigPrice/Cadence" },
@@ -477,31 +516,34 @@ export const projects: Project[] = [
     },
     highlights: [
       {
-        title: "Derived state",
+        metric: "1",
+        title: "Transaction per save",
         detail:
-          "Cycles are never edited by hand. Each save regenerates them from the logs, so edits, back-fills and imports can't leave them out of step.",
+          "Prisma regenerates every cycle from the raw logs, so edits, back-fills and imports can't leave derived state out of step.",
       },
       {
-        title: "Statistical forecasting",
+        metric: "6",
+        title: "Cycles in the forecast window",
         detail:
-          "A rolling six-cycle average with a min-to-max range, plus the most frequent flow level seen on each day of past periods.",
+          "A rolling average with a min-to-max range, plus the most frequent flow level seen on each day of past periods.",
       },
       {
-        title: "Schema-free import",
+        metric: "2",
+        title: "Import formats, no schema",
         detail:
-          "A client-side parser pattern-matches exports that have no published schema, and lists what it can't map instead of guessing.",
+          "A client-side parser pattern-matches JSON and CSV exports with no published schema, and lists what it can't map instead of guessing.",
       },
     ],
     stats: [
-      { value: "6", label: "cycles in the rolling prediction window" },
-      { value: "27", label: "tests on the engine and the importer" },
-      { value: "0", label: "third-party scripts or trackers" },
+      { value: "27", label: "unit tests on the engine and importer" },
+      { value: "0", label: "runtime dependencies in the engine" },
+      { value: "5", label: "packages in the pnpm monorepo" },
     ],
     flow: [
-      { title: "Server action", detail: "Checks the session and validates one day's log" },
+      { title: "Server action", detail: "Checks the Auth.js session and validates one day's log" },
       { title: "Grouping", detail: "A gap of more than 10 days starts a new cycle" },
-      { title: "Transaction", detail: "Every cycle is rewritten at once in Postgres" },
-      { title: "Phase engine", detail: "Pure functions label each day on request" },
+      { title: "Transaction", detail: "Prisma rewrites every cycle at once in PostgreSQL" },
+      { title: "Phase engine", detail: "Pure TypeScript functions label each day on request" },
       { title: "Forecast", detail: "Shortest to longest of the last six cycles" },
     ],
   },
