@@ -200,6 +200,7 @@ export const skillGroups: SkillGroup[] = [
       "Node.js",
       "Express",
       "FastAPI",
+      "Django",
       "Prisma",
       "REST",
       "GraphQL",
